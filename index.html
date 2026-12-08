@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muzzamil Ahmed Khan — Senior Full Stack AI Engineer</title>
+  <meta name="description" content="Portfolio of Muzzamil Ahmed Khan — Senior Full Stack AI Engineer specializing in Backend Systems, Agentic AI, Voice AI, and Distributed Data Architecture." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060A13',
+            slatecard: '#0D1424',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-card {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glow-ring:hover {
+      box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.28);
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(34,211,238,0.6), rgba(99,102,241,0.2));
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden transition-colors duration-300">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-cyan-500/30 bg-slate-900/95 px-4 py-3 text-sm font-medium text-white shadow-2xl transition-all">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-400 shrink-0"></i>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-obsidian/80 glass-nav">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#hero" class="flex items-center gap-2.5 font-semibold tracking-tight">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-cyan-500/20">MAK</span>
+        <span class="hidden sm:inline text-sm font-semibold text-slate-900 dark:text-white">Muzzamil Ahmed Khan</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#projects" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+        <a href="#github" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">GitHub Live</a>
+        <a href="#experience" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Stack</a>
+        <a href="#contact" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="deploy-guide-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors">
+          <i data-lucide="rocket" class="h-3.5 w-3.5 text-cyan-500"></i>
+          Deploy Guide
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors">
+          <i id="theme-icon-sun" data-lucide="sun" class="h-4 w-4 hidden dark:block"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="h-4 w-4 block dark:hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#projects" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+      <a href="#github" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">GitHub Live</a>
+      <a href="#experience" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
+      <a href="#skills" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Stack</a>
+      <a href="#contact" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Contact</a>
+      <button id="mobile-deploy-btn" type="button" class="w-full text-left rounded-lg px-3 py-2 text-cyan-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">Deploy to Vercel / GitHub</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <canvas id="neural-canvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-55 dark:opacity-75"></canvas>
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[44rem] rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            Available for Senior AI, Backend &amp; Platform Engineering Roles
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.08]">
+            Building <span class="gradient-text">Reliable AI Systems</span> &amp; Enterprise Backends.
+          </h1>
+
+          <p class="max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            I'm <strong class="font-semibold text-slate-900 dark:text-white">Muzzamil Ahmed Khan</strong>, a Senior Full Stack AI Engineer in Karachi (UTC+5) with <strong class="font-semibold text-slate-900 dark:text-white">8+ years</strong> delivering enterprise APIs, distributed data workflows, voice AI, and deterministic agentic architectures.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-opacity">
+              Explore Projects
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="https://github.com/MuzzamilAKhan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="github" class="h-4 w-4"></i>
+              GitHub
+            </a>
+            <a href="https://linkedin.com/in/muzzamil-ahmed-khan-026533216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="linkedin" class="h-4 w-4"></i>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Engineering Terminal / Profile Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slatecard/90 p-5 shadow-2xl glass-card glow-ring transition-all">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+                <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
+                <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 font-mono text-xs text-slate-500 dark:text-slate-400">muzzamil@ai-systems:~</span>
+              </div>
+              <span id="gh-status-pill" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                GitHub Syncing...
+              </span>
+            </div>
+
+            <div class="mt-4 flex items-center gap-4">
+              <img id="gh-avatar" src="" alt="Muzzamil Ahmed Khan" class="hidden h-14 w-14 rounded-xl border border-cyan-500/40 object-cover" />
+              <div id="gh-avatar-fallback" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-500/30 font-mono text-lg font-bold text-cyan-600 dark:text-cyan-300">
+                MAK
+              </div>
+              <div class="min-w-0">
+                <h2 class="truncate text-base font-bold text-slate-900 dark:text-white">Muzzamil Ahmed Khan</h2>
+                <p class="truncate font-mono text-xs text-cyan-600 dark:text-cyan-400">@MuzzamilAKhan • Karachi, PK</p>
+                <p id="gh-bio" class="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">Senior Full Stack AI Engineer | Backend, Agentic AI &amp; Data Systems</p>
+              </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-slate-900/70 p-3">
+                <div class="text-2xl font-extrabold text-slate-900 dark:text-white">8+</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Years Experience</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-slate-900/70 p-3">
+                <div id="metric-repos" class="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">—</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Public GitHub Repos</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-slate-900/70 p-3">
+                <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">40+</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Toll Plazas Monitored</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800/90 bg-slate-50 dark:bg-slate-900/70 p-3">
+                <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">149</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Verified Tests (690 Asserts)</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-slate-700 dark:text-slate-300">Python / FastAPI</span>
+              <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-slate-700 dark:text-slate-300">TypeScript / React</span>
+              <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-slate-700 dark:text-slate-300">LangGraph / MCP</span>
+              <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-slate-700 dark:text-slate-300">Ollama / Deepgram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured AI & Enterprise Projects -->
+  <section id="projects" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Selected Engineering Work</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">AI Systems &amp; Enterprise Delivery</h2>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-cyan-500 text-white">All</button>
+          <button type="button" data-filter="ai" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">Agentic &amp; Voice AI</button>
+          <button type="button" data-filter="ml" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">ML &amp; VoIP</button>
+          <button type="button" data-filter="enterprise" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">Enterprise Delivery</button>
+        </div>
+      </div>
+
+      <div id="active-skill-banner" class="mt-4 hidden items-center justify-between rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs">
+        <span>Filtering projects using skill: <strong id="active-skill-name" class="text-cyan-600 dark:text-cyan-300"></strong></span>
+        <button id="clear-skill-filter" type="button" class="font-semibold text-cyan-600 dark:text-cyan-300 hover:underline">Clear</button>
+      </div>
+
+      <div id="projects-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Live GitHub Repositories Section -->
+  <section id="github" class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Dynamic GitHub Integration</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Live Repositories</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Automatically synced from <a href="https://github.com/MuzzamilAKhan" target="_blank" rel="noopener noreferrer" class="font-mono text-cyan-600 dark:text-cyan-400 hover:underline">github.com/MuzzamilAKhan</a> via the GitHub REST API.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400"></i>
+            <input id="repo-search" type="text" placeholder="Search repos..." class="w-44 sm:w-52 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slatecard pl-8 pr-3 py-1.5 text-xs focus:border-cyan-500 focus:outline-none" />
+          </div>
+          <select id="repo-sort" aria-label="Sort repositories" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slatecard px-3 py-1.5 text-xs focus:border-cyan-500 focus:outline-none">
+            <option value="updated">Recently Updated</option>
+            <option value="stars">Most Starred</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+          <button id="refresh-github-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slatecard px-3 py-1.5 text-xs font-medium hover:border-cyan-500 transition-colors">
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+            Sync
+          </button>
+        </div>
+      </div>
+
+      <div id="repo-lang-filters" class="mt-5 flex flex-wrap gap-2"></div>
+
+      <div id="github-repos-grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Career Trajectory</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight">8+ Years of Production Engineering</h2>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            From enterprise .NET and SQL Server foundations to high-throughput MySQL/MariaDB surveillance pipelines, distributed fintech integrations, and deterministic AI platforms.
+          </p>
+
+          <div class="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+                <i data-lucide="graduation-cap" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">Education</div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">B.S. in Computer Science (BSCS)</div>
+              </div>
+            </div>
+            <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">Sir Syed University of Engineering and Technology, Karachi, Pakistan</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div id="experience-timeline" class="relative space-y-6 timeline-line pl-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tech Stack -->
+  <section id="skills" class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Technical Expertise</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight">Full-Stack, AI &amp; Distributed Systems</h2>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Click any technology badge to filter matching projects</p>
+      </div>
+
+      <div id="skills-grid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/70">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 dark:from-slatecard dark:via-slate-900 dark:to-indigo-950/30 p-6 sm:p-10 shadow-xl">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Let's Build Together</p>
+            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Ready to ship reliable AI &amp; backend systems.</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Open to Senior Full Stack AI Engineer, Backend Platform Engineer, and Agentic Systems architecture roles—remote or Karachi-based.
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm">
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" data-copy="muzzamilahmedkhan729@gmail.com" class="copy-btn inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-medium hover:border-cyan-500 transition-colors">
+                  <i data-lucide="mail" class="h-4 w-4 text-cyan-500"></i>
+                  muzzamilahmedkhan729@gmail.com
+                  <i data-lucide="copy" class="h-3.5 w-3.5 text-slate-400"></i>
+                </button>
+                <button type="button" data-copy="+92 301 0215995" class="copy-btn inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-medium hover:border-cyan-500 transition-colors">
+                  <i data-lucide="phone" class="h-4 w-4 text-emerald-500"></i>
+                  +92 301 0215995
+                  <i data-lucide="copy" class="h-3.5 w-3.5 text-slate-400"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <i data-lucide="map-pin" class="h-4 w-4 text-indigo-400"></i>
+                Karachi, Pakistan (UTC+5)
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="lg:col-span-6 space-y-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-obsidian/80 p-5">
+            <div class="grid gap-3.5 sm:grid-cols-2">
+              <div>
+                <label for="c-name" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Your Name</label>
+                <input id="c-name" type="text" required placeholder="Alex Rivera" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="c-email" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Your Email</label>
+                <input id="c-email" type="email" required placeholder="alex@company.com" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="c-subject" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Topic</label>
+              <input id="c-subject" type="text" required placeholder="Senior AI / Backend Role or Architecture Consultation" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="c-msg" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Message</label>
+              <textarea id="c-msg" rows="3" required placeholder="Tell me about your project or engineering team..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition-opacity">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Compose Email
+              </button>
+              <button id="copy-inquiry-btn" type="button" class="text-xs font-medium text-slate-500 hover:text-cyan-500 transition-colors">
+                Copy formatted message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 Muzzamil Ahmed Khan. Zero-build static + live GitHub API portfolio.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/MuzzamilAKhan" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500">GitHub</a>
+        <a href="https://linkedin.com/in/muzzamil-ahmed-khan-026533216" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500">LinkedIn</a>
+        <button id="footer-deploy-btn" type="button" class="hover:text-cyan-500">Hosting Guide</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slatecard p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="close-project-modal" type="button" aria-label="Close modal" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Deploy Guide Modal -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slatecard p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="close-deploy-modal" type="button" aria-label="Close deploy guide" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-500">
+          <i data-lucide="rocket" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold">Free Hosting: GitHub Pages &amp; Vercel</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Zero build tools needed — just rename this file to <code class="font-mono text-cyan-500">index.html</code>.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-4 text-xs sm:text-sm">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white">Option 1: GitHub Pages (Recommended)</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300">
+            <li>Create a repository named <code class="font-mono text-cyan-600 dark:text-cyan-400">MuzzamilAKhan.github.io</code>.</li>
+            <li>Upload this file renamed as <code class="font-mono text-cyan-600 dark:text-cyan-400">index.html</code>.</li>
+            <li>Go to <strong>Settings → Pages → Deploy from branch (main)</strong>.</li>
+            <li>Live at <code class="font-mono text-emerald-600 dark:text-emerald-400">https://muzzamilakhan.github.io</code>.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white">Option 2: Vercel (Instant CLI or Git)</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300">
+            <li>Put <code class="font-mono text-cyan-600 dark:text-cyan-400">index.html</code> inside a folder or GitHub repo.</li>
+            <li>Import the repo on <strong>vercel.com</strong> (Framework Preset: <em>Other</em>) or run <code class="font-mono text-cyan-600 dark:text-cyan-400">npx vercel --prod</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data (100% Grounded from Resume & GitHub) ----------
+    const FEATURED_PROJECTS = [
+      {
+        id: 'voiceflow-ai',
+        category: 'ai',
+        badge: 'Agentic & Voice AI',
+        title: 'VoiceFlow AI',
+        subtitle: 'Conversational AI Platform (Local Validated Prototype)',
+        summary: 'Bounded conversation context, deterministic intent routing, provider health monitoring, persistent inference telemetry, and recovery without paid fallback.',
+        metrics: ['40 Automated Tests', '9 Runtime Acceptance Scenarios', 'Outage & DB Integrity Verified'],
+        stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Deepgram', 'Ollama/Qwen3'],
+        repoUrl: 'https://github.com/MuzzamilAKhan/voiceflow-enterprise-ai-platform',
+        status: 'Local Validated Prototype'
+      },
+      {
+        id: 'agentflow',
+        category: 'ai',
+        badge: 'Agentic Workflow',
+        title: 'AgentFlow',
+        subtitle: 'Durable Agentic Workflow Prototype',
+        summary: 'Durable job execution with optional LLM APIs, read-only MCP adapter, human-in-the-loop approvals, retries, authorization, and audit logs.',
+        metrics: ['3 Offline Integration Tests Passed', 'Human-in-the-Loop Approvals', 'Read-Only MCP Adapter'],
+        stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'MCP', 'LLM APIs'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Prototype'
+      },
+      {
+        id: 'road-segmentation',
+        category: 'ml',
+        badge: 'ML Research',
+        title: 'Point-Supervised Road Segmentation',
+        subtitle: 'PyTorch Semantic Segmentation Study',
+        summary: 'Compared uniform and class-balanced sparse point supervision against a dense baseline; evaluated mIoU, road IoU, accuracy, and reproducibility across three seeds.',
+        metrics: ['199 Image/Mask Pairs', '15 Runs • 300 Epochs', '3-Seed Reproducibility'],
+        stack: ['PyTorch', 'Python', 'Semantic Segmentation'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'ML Research'
+      },
+      {
+        id: 'asterisk-ai',
+        category: 'ml',
+        badge: 'VoIP & AI Media',
+        title: 'Asterisk AI Contact Center',
+        subtitle: 'Local VoIP Proof of Concept',
+        summary: 'Compiled Asterisk on WSL2/Ubuntu with PJSIP, SIP/RTP, softphone registration, and mirrored networking/firewall rules. Verified bidirectional calls and designed an AI media gateway.',
+        metrics: ['Bidirectional Two-Way Audio', 'Multi-Tenant Control Plane Design', 'WSL2/Ubuntu PJSIP'],
+        stack: ['Asterisk', 'Linux', 'PJSIP', 'SIP/RTP'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'PoC Verified'
+      },
+      {
+        id: 'rcc-iar',
+        category: 'ai',
+        badge: 'RegTech & AI',
+        title: 'RCC-IAR / CMSoftware',
+        subtitle: 'Regulatory Intelligence & Change Control',
+        summary: 'Product traceability across 16 impact areas, SME assessments, market screening, independent reviews, RBAC, audit trails, and source-grounded AI draft assistance with human approval.',
+        metrics: ['149 Tests / 690 Assertions', '16 Impact Areas', 'RBAC & Audit Trails'],
+        stack: ['PHP', 'Laravel', 'Livewire', 'RBAC', 'MySQL/MariaDB'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Verified Milestone'
+      },
+      {
+        id: 'safecity-s4',
+        category: 'enterprise',
+        badge: 'Enterprise Delivery',
+        title: 'SafeCity / S-4 Surveillance',
+        subtitle: 'Multi-Site Surveillance & Traffic Operations',
+        summary: 'Real-time surveillance, ANPR/FR event workflows, operational dashboards, traffic violation & QR payment workflows, and multi-site monitoring.',
+        metrics: ['40 Toll Plazas Monitored', 'Real-Time ANPR/FR Events', 'Audit-Friendly State Transitions'],
+        stack: ['Python', 'Node.js/TypeScript', 'MySQL/MariaDB', 'WebSockets'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Production Enterprise'
+      },
+      {
+        id: 'alfapay',
+        category: 'enterprise',
+        badge: 'Fintech (Qatar)',
+        title: 'AlfaPay Digital Wallet',
+        subtitle: 'Digital Wallet & Payment Workflows',
+        summary: 'Payment workflows, external service integrations, wallet transactions, and secure backend data exchange with transaction consistency and failure recovery.',
+        metrics: ['Transaction Consistency', 'Failure Recovery Design', 'Secure Partner Exchange'],
+        stack: ['Node.js/TypeScript', 'Python', 'REST APIs', 'SQL'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Production Enterprise'
+      },
+      {
+        id: 'dialogflow-chat',
+        category: 'ai',
+        badge: 'Public Project',
+        title: 'Dialogflow Real-Time Chat',
+        subtitle: 'Conversational WebSockets Messaging',
+        summary: 'React, Node.js, and WebSockets integrated with Google Dialogflow for conversational interactions, frontend state, and real-time messaging.',
+        metrics: ['Real-Time WebSockets', 'Google Dialogflow NLP', 'Full-Stack State Sync'],
+        stack: ['React', 'Node.js', 'WebSockets', 'Dialogflow'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Public Project'
+      },
+      {
+        id: 'ghazi-devops',
+        category: 'enterprise',
+        badge: 'Deployment Engineering',
+        title: 'Ghazi Enterprise & Raabta',
+        subtitle: 'Linux PM2 Hosting & Enterprise Onboarding',
+        summary: 'Node.js hosting on Linux with PM2 process management, GitHub Actions CI/CD delivery, HTTPS health verification, plus Raabta onboarding & School ERP platforms.',
+        metrics: ['GitHub Actions CI/CD', 'PM2 Process Management', 'HTTPS Health Verification'],
+        stack: ['Node.js/TypeScript', 'Linux', 'GitHub Actions', 'CI/CD', 'Docker'],
+        repoUrl: 'https://github.com/MuzzamilAKhan',
+        status: 'Production Delivery'
+      }
+    ];
+
+    const FALLBACK_REPOS = [
+      {
+        name: 'voiceflow-enterprise-ai-platform',
+        description: 'Conversational AI platform with FastAPI, React/TypeScript, Deepgram STT/TTS, Ollama/Qwen3, deterministic intent routing & inference telemetry.',
+        language: 'Python',
+        stargazers_count: 0,
+        forks_count: 0,
+        html_url: 'https://github.com/MuzzamilAKhan/voiceflow-enterprise-ai-platform',
+        updated_at: '2026-11-15T00:00:00Z'
+      },
+      {
+        name: 'digi-agency-web',
+        description: 'Modern digital agency web application repository.',
+        language: 'TypeScript',
+        stargazers_count: 0,
+        forks_count: 0,
+        html_url: 'https://github.com/MuzzamilAKhan/digi-agency-web',
+        updated_at: '2026-08-20T00:00:00Z'
+      },
+      {
+        name: 'agentflow-prototype',
+        description: 'Agentic workflow prototype featuring durable jobs, read-only MCP adapter, human approvals, and audit logs.',
+        language: 'Python',
+        stargazers_count: 0,
+        forks_count: 0,
+        html_url: 'https://github.com/MuzzamilAKhan',
+        updated_at: '2026-10-01T00:00:00Z'
+      }
+    ];
+
+    const EXPERIENCE = [
+      {
+        role: 'Backend / Platform Software Engineer',
+        company: 'The Synergates Business Solutions Pvt. Ltd.',
+        location: 'Karachi, Pakistan',
+        period: 'Jan 2023 – Present',
+        current: true,
+        highlights: [
+          'Design and maintain enterprise APIs, backend services, and web/mobile integrations across Python, Node.js/TypeScript, PHP, and .NET.',
+          'Apply LLM-based engineering tools for code analysis, SQL optimization, debugging, test generation, and architecture reviews with independent validation.',
+          'Implement event-driven surveillance, ANPR, incident management, real-time alert routing, and socket-powered operational dashboards.',
+          'Optimize MySQL/MariaDB event listings and operational reports via composite indexes, execution-plan analysis, migrations, and stored procedures.',
+          'Deliver traffic violation and payment workflows, QR codes, dispute handling, status history, and audit-friendly business state transitions.'
+        ]
+      },
+      {
+        role: 'Platform / Backend Software Engineer (Remote)',
+        company: 'Digital Gravity',
+        location: 'Remote',
+        period: 'May 2020 – Jan 2023',
+        current: false,
+        highlights: [
+          'Developed backend and full-stack features using Python, Node.js, TypeScript, and ASP.NET Core; designed REST integrations and modular services.',
+          'Implemented async/background processing, validation, secure third-party connections, and structured error handling; improved SQL schemas and indexes.',
+          'Collaborated with distributed teams on frontend integration, requirements, testing, code reviews, deployment support, and production troubleshooting.'
+        ]
+      },
+      {
+        role: 'Software Engineer',
+        company: 'Zealous Technology',
+        location: 'Karachi, Pakistan',
+        period: 'Mar 2018 – Apr 2020',
+        current: false,
+        highlights: [
+          'Built .NET business applications, REST integrations, SQL Server queries, stored procedures, and operational reporting.',
+          'Resolved defects, refactored application logic, and supported testing and release activities.'
+        ]
+      }
+    ];
+
+    const SKILL_GROUPS = [
+      {
+        title: 'Languages & Full Stack',
+        icon: 'code-2',
+        color: 'text-cyan-500',
+        items: ['Python', 'TypeScript', 'JavaScript', 'C#', 'Java', 'PHP', 'FastAPI', 'Node.js', 'NestJS', 'React', 'Next.js', 'Angular', 'ASP.NET Core', 'Laravel', 'REST APIs', 'WebSockets']
+      },
+      {
+        title: 'AI & ML Engineering',
+        icon: 'brain-circuit',
+        color: 'text-indigo-500',
+        items: ['LLM APIs', 'Ollama/Qwen3', 'Deepgram', 'Prompt Engineering', 'Context Management', 'Human-in-the-Loop', 'Guardrails', 'Inference Telemetry', 'PyTorch', 'Semantic Segmentation']
+      },
+      {
+        title: 'Orchestration & Retrieval',
+        icon: 'workflow',
+        color: 'text-emerald-500',
+        items: ['n8n', 'LangChain', 'LangGraph', 'MCP', 'RAG', 'Embeddings', 'Vector Search', 'Hybrid Retrieval', 'Reranking', 'Agent Evaluation']
+      },
+      {
+        title: 'Data & Distributed Systems',
+        icon: 'database',
+        color: 'text-amber-500',
+        items: ['MySQL/MariaDB', 'PostgreSQL', 'SQL Server', 'SQLite', 'Redis', 'Kafka', 'RabbitMQ', 'ETL/ELT', 'Query Plans', 'Idempotency']
+      },
+      {
+        title: 'Delivery & Operations',
+        icon: 'shield-check',
+        color: 'text-rose-500',
+        items: ['Git', 'CI/CD', 'Docker', 'Linux', 'pytest', 'Observability', 'Fault Injection', 'API Security', 'RBAC', 'GitHub Actions']
+      }
+    ];
+
+    // ---------- Application State ----------
+    const state = {
+      projectFilter: 'all',
+      skillFilter: null,
+      repos: [...FALLBACK_REPOS],
+      repoSearch: '',
+      repoLang: 'All',
+      repoSort: 'updated',
+      githubLive: false
+    };
+
+    // ---------- Helpers ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-msg');
+      label.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || 'Copied!')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied!');
+      } catch (e) {
+        showToast('Copy failed — please select manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- Render Functions ----------
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const banner = document.getElementById('active-skill-banner');
+      const skillNameEl = document.getElementById('active-skill-name');
+
+      if (state.skillFilter) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        skillNameEl.textContent = state.skillFilter;
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+
+      const filtered = FEATURED_PROJECTS.filter(p => {
+        const matchCat = state.projectFilter === 'all' || p.category === state.projectFilter;
+        const matchSkill = !state.skillFilter || p.stack.some(s => s.toLowerCase().includes(state.skillFilter.toLowerCase()));
+        return matchCat && matchSkill;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-sm text-slate-500">No featured projects match that filter. <button id="reset-proj-btn" type="button" class="font-semibold text-cyan-500 hover:underline ml-1">Reset filters</button></div>`;
+        const resetBtn = document.getElementById('reset-proj-btn');
+        if (resetBtn) resetBtn.addEventListener('click', () => { state.projectFilter = 'all'; state.skillFilter = null; syncProjectFilterButtons(); renderProjects(); });
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5 transition-all hover:-translate-y-1 hover:border-cyan-500/50 glow-ring">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-700 dark:text-cyan-300">${p.badge}</span>
+              <span class="font-mono text-[11px] text-slate-400">${p.status}</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">${p.title}</h3>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${p.subtitle}</p>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${p.summary}</p>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${p.stack.slice(0, 4).map(t => `<span class="rounded-md bg-slate-100 dark:bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+            </div>
+            <div class="flex items-center justify-between">
+              <button type="button" data-project-id="${p.id}" class="open-project-btn inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
+                Architecture &amp; Metrics
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="View on GitHub">
+                <i data-lucide="github" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncProjectFilterButtons() {
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.projectFilter;
+        btn.className = `project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${active ? 'bg-cyan-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'}`;
+      });
+    }
+
+    function openProjectModal(id) {
+      const p = FEATURED_PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      const body = document.getElementById('project-modal-body');
+      body.innerHTML = `
+        <span class="rounded-full bg-cyan-500/10 px-3 py-1 font-mono text-xs font-medium text-cyan-600 dark:text-cyan-300">${p.badge} • ${p.status}</span>
+        <h3 class="mt-3 text-2xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">${p.subtitle}</p>
+        <p class="mt-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${p.summary}</p>
+        <div class="mt-5">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Verified Highlights</div>
+          <div class="grid gap-2 sm:grid-cols-3">
+            ${p.metrics.map(m => `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3 text-xs font-semibold text-slate-800 dark:text-slate-200">${m}</div>`).join('')}
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Tech Stack</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.stack.map(t => `<span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-white hover:bg-cyan-600 transition-colors">
+            <i data-lucide="github" class="h-4 w-4"></i>
+            View on GitHub
+          </a>
+        </div>
+      `;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experience-timeline');
+      container.innerHTML = EXPERIENCE.map(exp => `
+        <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5 shadow-sm">
+          <span class="absolute -left-[33px] top-6 flex h-4 w-4 items-center justify-center rounded-full ${exp.current ? 'bg-cyan-500 ring-4 ring-cyan-500/20' : 'bg-slate-400 dark:bg-slate-600'}"></span>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+              <p class="text-sm font-medium text-cyan-600 dark:text-cyan-400">${exp.company} <span class="text-slate-400 font-normal">• ${exp.location}</span></p>
+            </div>
+            <span class="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1 font-mono text-xs text-slate-600 dark:text-slate-300">${exp.period}</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            ${exp.highlights.map(h => `<li class="flex gap-2"><span class="text-cyan-500 mt-1">•</span><span>${h}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = SKILL_GROUPS.map(g => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="${g.icon}" class="h-5 w-5 ${g.color}"></i>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${g.title}</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${g.items.map(item => `
+              <button type="button" data-skill="${item}" class="skill-badge rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
+                ${item}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.skill-badge').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.skillFilter = btn.dataset.skill;
+          state.projectFilter = 'all';
+          syncProjectFilterButtons();
+          renderProjects();
+          document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRepos() {
+      const langWrap = document.getElementById('repo-lang-filters');
+      const grid = document.getElementById('github-repos-grid');
+
+      const langs = ['All', ...new Set(state.repos.map(r => r.language).filter(Boolean))];
+      langWrap.innerHTML = langs.map(lang => `
+        <button type="button" data-lang="${lang}" class="repo-lang-btn rounded-lg px-3 py-1 text-xs font-medium transition-colors ${state.repoLang === lang ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slatecard border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-500/50'}">
+          ${lang}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.repo-lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.repoLang = btn.dataset.lang;
+          renderRepos();
+        });
+      });
+
+      let list = state.repos.filter(r => {
+        const matchLang = state.repoLang === 'All' || r.language === state.repoLang;
+        const q = state.repoSearch.trim().toLowerCase();
+        const matchQuery = !q || r.name.toLowerCase().includes(q) || (r.description && r.description.toLowerCase().includes(q));
+        return matchLang && matchQuery;
+      });
+
+      if (state.repoSort === 'stars') {
+        list.sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+      } else if (state.repoSort === 'name') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        list.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">No repositories match your search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.slice(0, 9).map(r => {
+        const updated = r.updated_at ? new Date(r.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+        return `
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-500/50">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 truncate">
+                  <i data-lucide="folder-git-2" class="h-4 w-4 shrink-0"></i>
+                  <span class="truncate">${r.name}</span>
+                </span>
+                <i data-lucide="external-link" class="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-400 shrink-0"></i>
+              </div>
+              <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                ${r.description || 'Engineering repository on GitHub.'}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+                ${r.language || 'Code'}
+              </span>
+              <span class="inline-flex items-center gap-3">
+                <span class="inline-flex items-center gap-1"><i data-lucide="star" class="h-3 w-3"></i>${r.stargazers_count || 0}</span>
+                <span>${updated}</span>
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---------- Live GitHub API Sync ----------
+    async function fetchGitHubData() {
+      const statusPill = document.getElementById('gh-status-pill');
+      const repoCountEl = document.getElementById('metric-repos');
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch('https://api.github.com/users/MuzzamilAKhan'),
+          fetch('https://api.github.com/users/MuzzamilAKhan/repos?sort=updated&per_page=100')
+        ]);
+
+        if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API limit');
+        const user = await userRes.json();
+        const repos = await reposRes.json();
+
+        if (user && typeof user.public_repos === 'number') {
+          repoCountEl.textContent = user.public_repos;
+        }
+        if (user && user.avatar_url) {
+          const av = document.getElementById('gh-avatar');
+          const fb = document.getElementById('gh-avatar-fallback');
+          av.src = user.avatar_url;
+          av.classList.remove('hidden');
+          fb.classList.add('hidden');
+        }
+        if (user && user.bio) {
+          document.getElementById('gh-bio').textContent = user.bio;
+        }
+        if (Array.isArray(repos) && repos.length > 0) {
+          state.repos = repos.filter(r => !r.fork);
+          if (state.repos.length === 0) state.repos = repos;
+        }
+
+        state.githubLive = true;
+        statusPill.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> Live GitHub Synced`;
+      } catch (err) {
+        repoCountEl.textContent = state.repos.length + '+';
+        statusPill.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> Cached Profile`;
+      }
+      renderRepos();
+    }
+
+    // ---------- Interactive Neural Mesh Background ----------
+    function initNeuralCanvas() {
+      const canvas = document.getElementById('neural-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, nodes = [], animId = null;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        const count = Math.min(48, Math.max(20, Math.floor((width * height) / 22000)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1.2
+        }));
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+        const dotColor = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(8, 145, 178, 0.35)';
+        const lineBase = isDark ? 'rgba(99, 102, 241,' : 'rgba(79, 70, 229,';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `${lineBase} ${(1 - dist / 135) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        animId = requestAnimationFrame(tick);
+      }
+
+      if (animId) cancelAnimationFrame(animId);
+      resize();
+      tick();
+      window.addEventListener('resize', resize);
+    }
+
+    // ---------- Theme & Event Wiring ----------
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      try { localStorage.setItem('mak_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem('mak_theme');
+        if (saved === 'light') applyTheme(false);
+      } catch (e) {}
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('#mobile-menu a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.projectFilter = btn.dataset.filter;
+          syncProjectFilterButtons();
+          renderProjects();
+        });
+      });
+
+      document.getElementById('clear-skill-filter').addEventListener('click', () => {
+        state.skillFilter = null;
+        renderProjects();
+      });
+
+      document.getElementById('repo-search').addEventListener('input', (e) => {
+        state.repoSearch = e.target.value;
+        renderRepos();
+      });
+
+      document.getElementById('repo-sort').addEventListener('change', (e) => {
+        state.repoSort = e.target.value;
+        renderRepos();
+      });
+
+      document.getElementById('refresh-github-btn').addEventListener('click', () => {
+        showToast('Syncing with GitHub API...');
+        fetchGitHubData();
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, `Copied ${btn.dataset.copy}`));
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const subject = document.getElementById('c-subject').value.trim();
+        const msg = document.getElementById('c-msg').value.trim();
+        const mailto = `mailto:muzzamilahmedkhan729@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${msg}`)}`;
+        window.open(mailto, '_blank');
+        showToast('Opening your email client...');
+      });
+
+      document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+        const name = document.getElementById('c-name').value.trim() || 'Visitor';
+        const subject = document.getElementById('c-subject').value.trim() || 'Portfolio Inquiry';
+        const msg = document.getElementById('c-msg').value.trim() || 'Hi Muzzamil, I would like to connect.';
+        copyText(`To: muzzamilahmedkhan729@gmail.com\nSubject: ${subject}\nFrom: ${name}\n\n${msg}`, 'Inquiry copied to clipboard');
+      });
+
+      const closeProj = () => {
+        document.getElementById('project-modal').classList.add('hidden');
+        document.getElementById('project-modal').classList.remove('flex');
+      };
+      document.getElementById('close-project-modal').addEventListener('click', closeProj);
+      document.getElementById('project-modal').addEventListener('click', (e) => { if (e.target.id === 'project-modal') closeProj(); });
+
+      const openDeploy = () => {
+        document.getElementById('deploy-modal').classList.remove('hidden');
+        document.getElementById('deploy-modal').classList.add('flex');
+      };
+      const closeDeploy = () => {
+        document.getElementById('deploy-modal').classList.add('hidden');
+        document.getElementById('deploy-modal').classList.remove('flex');
+      };
+      document.getElementById('deploy-guide-btn').addEventListener('click', openDeploy);
+      document.getElementById('mobile-deploy-btn').addEventListener('click', openDeploy);
+      document.getElementById('footer-deploy-btn').addEventListener('click', openDeploy);
+      document.getElementById('close-deploy-modal').addEventListener('click', closeDeploy);
+      document.getElementById('deploy-modal').addEventListener('click', (e) => { if (e.target.id === 'deploy-modal') closeDeploy(); });
+
+      renderProjects();
+      renderExperience();
+      renderSkills();
+      fetchGitHubData();
+      initNeuralCanvas();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muzzamil Ahmed Khan — Senior Full Stack AI Engineer</title>
-  <meta name="description" content="Portfolio of Muzzamil Ahmed Khan — Senior Full Stack AI Engineer specializing in Backend Systems, Agentic AI, Voice AI, and Distributed Data Architecture." />
+  <title>Muzzamil Ahmed Khan — Senior Full Stack Software Engineer | AI &amp; Platform Engineering</title>
+  <meta name="description" content="Muzzamil Ahmed Khan — Senior Full Stack Software Engineer with 8+ years of experience in enterprise backends, AI and agentic systems, platform engineering, DevOps, and distributed data architecture." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muzzamil Ahmed Khan | Senior Full Stack, AI &amp; Platform Engineer" />
+  <meta property="og:description" content="Enterprise engineering, AI systems, distributed platforms and selected technical projects." />
+  <meta property="og:url" content="https://muzzamilakhan.github.io/" />
+  <link rel="canonical" href="https://muzzamilakhan.github.io/" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,6 +68,27 @@
     .pulse-dot {
       animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
+    /* Keep the internal deployment guide available to its existing JS handlers. */
+    #deploy-guide-btn, #mobile-deploy-btn, #footer-deploy-btn { display: none !important; }
+    section[id] { scroll-margin-top: 76px; }
+    .project-card { position: relative; overflow: hidden; }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0 0 auto; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(34,211,238,.5), transparent);
+      opacity: .55; pointer-events: none;
+    }
+    .project-card.flagship::before {
+      height: 3px; opacity: 1;
+      background: linear-gradient(90deg, #06b6d4, #6366f1, #10b981);
+    }
+    .project-card.flagship { background-image: linear-gradient(145deg, rgba(99,102,241,.055), transparent 60%); }
+    :focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .pulse-dot { animation: none; }
+      .project-card { transition: none; }
+      .project-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden transition-colors duration-300">
@@ -90,7 +116,7 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="deploy-guide-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors">
+        <button id="deploy-guide-btn" type="button" hidden aria-hidden="true" tabindex="-1" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-cyan-500/50 transition-colors">
           <i data-lucide="rocket" class="h-3.5 w-3.5 text-cyan-500"></i>
           Deploy Guide
         </button>
@@ -111,7 +137,7 @@
       <a href="#experience" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
       <a href="#skills" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Stack</a>
       <a href="#contact" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/70">Contact</a>
-      <button id="mobile-deploy-btn" type="button" class="w-full text-left rounded-lg px-3 py-2 text-cyan-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">Deploy to Vercel / GitHub</button>
+      <button id="mobile-deploy-btn" type="button" hidden aria-hidden="true" tabindex="-1" class="w-full text-left rounded-lg px-3 py-2 text-cyan-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/70">Deploy to Vercel / GitHub</button>
     </div>
   </header>
 
@@ -125,7 +151,7 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300">
             <span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
-            Available for Senior AI, Backend &amp; Platform Engineering Roles
+            Available for Senior Full Stack, AI &amp; Platform Engineering Roles
           </div>
 
           <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.08]">
@@ -133,9 +159,14 @@
           </h1>
 
           <p class="max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            I'm <strong class="font-semibold text-slate-900 dark:text-white">Muzzamil Ahmed Khan</strong>, a Senior Full Stack AI Engineer in Karachi (UTC+5) with <strong class="font-semibold text-slate-900 dark:text-white">8+ years</strong> delivering enterprise APIs, distributed data workflows, voice AI, and deterministic agentic architectures.
+            I'm <strong class="font-semibold text-slate-900 dark:text-white">Muzzamil Ahmed Khan</strong>, a Senior Full Stack Software Engineer in Karachi (UTC+5) with <strong class="font-semibold text-slate-900 dark:text-white">8+ years</strong> of engineering experience. My work spans enterprise backends, full-stack applications, real-time data systems and production delivery, alongside AI, voice and agentic engineering projects.
           </p>
 
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="layers" class="h-4 w-4 text-cyan-500"></i> Full Stack &amp; Backend</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="brain-circuit" class="h-4 w-4 text-indigo-500"></i> AI &amp; Agentic Systems</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="server" class="h-4 w-4 text-emerald-500"></i> Platform &amp; DevOps</span>
+          </div>
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-opacity">
               Explore Projects
@@ -219,10 +250,12 @@
         <div>
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Selected Engineering Work</p>
           <h2 class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">AI Systems &amp; Enterprise Delivery</h2>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">Production delivery, verified prototypes, reproducible research and new flagship architectures — with each project clearly labeled by its current status.</p>
         </div>
 
-        <div id="project-filters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-cyan-500 text-white">All</button>
+        <div id="project-filters" class="flex flex-wrap gap-2" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-cyan-500 text-white">All</button>
+          <button type="button" data-filter="flagship" aria-pressed="false" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">New Flagship Projects</button>
           <button type="button" data-filter="ai" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">Agentic &amp; Voice AI</button>
           <button type="button" data-filter="ml" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">ML &amp; VoIP</button>
           <button type="button" data-filter="enterprise" class="project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700">Enterprise Delivery</button>
@@ -234,7 +267,8 @@
         <button id="clear-skill-filter" type="button" class="font-semibold text-cyan-600 dark:text-cyan-300 hover:underline">Clear</button>
       </div>
 
-      <div id="projects-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="project-count" aria-live="polite" class="mt-5 text-xs font-mono text-slate-500 dark:text-slate-400"></div>
+      <div id="projects-grid" class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
     </div>
   </section>
 
@@ -311,7 +345,7 @@
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Technical Expertise</p>
           <h2 class="mt-1 text-3xl font-bold tracking-tight">Full-Stack, AI &amp; Distributed Systems</h2>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Click any technology badge to filter matching projects</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Click a technology to explore related projects. Planned project stacks are labeled separately.</p>
       </div>
 
       <div id="skills-grid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
@@ -327,7 +361,7 @@
             <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Let's Build Together</p>
             <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Ready to ship reliable AI &amp; backend systems.</h2>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Open to Senior Full Stack AI Engineer, Backend Platform Engineer, and Agentic Systems architecture roles—remote or Karachi-based.
+              Open to Senior Full Stack, AI/Agentic Systems, Backend, Platform Engineering and DevOps opportunities — remote or Karachi-based.
             </p>
 
             <div class="space-y-3 pt-2 text-sm">
@@ -387,11 +421,11 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
     <div class="mx-auto max-w-6xl px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p>© 2026 Muzzamil Ahmed Khan. Zero-build static + live GitHub API portfolio.</p>
+      <p>© 2026 Muzzamil Ahmed Khan. Engineering portfolio.</p>
       <div class="flex items-center gap-4">
         <a href="https://github.com/MuzzamilAKhan" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500">GitHub</a>
         <a href="https://linkedin.com/in/muzzamil-ahmed-khan-026533216" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500">LinkedIn</a>
-        <button id="footer-deploy-btn" type="button" class="hover:text-cyan-500">Hosting Guide</button>
+        <button id="footer-deploy-btn" type="button" hidden aria-hidden="true" tabindex="-1" class="hover:text-cyan-500">Hosting Guide</button>
       </div>
     </div>
   </footer>
@@ -445,8 +479,134 @@
   </div>
 
   <script>
-    // ---------- Data (100% Grounded from Resume & GitHub) ----------
+    // ---------- Data: existing work and explicitly planned flagship projects ----------
     const FEATURED_PROJECTS = [
+      {
+        "id": "buildsphere-erp",
+        "category": "enterprise",
+        "badge": "Project 01 · Enterprise ERP",
+        "title": "BuildSphere ERP",
+        "subtitle": "Multi-Organization Construction & Real Estate ERP",
+        "summary": "A planned enterprise platform connecting project delivery, procurement, stock, cost control, financial workflows and CRM within a secure multi-organization architecture.",
+        "metrics": [
+          "Tenant-Isolated Modular Monolith",
+          "Procure-to-Pay Workflow",
+          "Auditable Financial Transactions"
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Prisma",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "OpenAPI",
+          "Pino",
+          "RBAC",
+          "REST APIs",
+          "Idempotency",
+          "Vitest",
+          "Supertest",
+          "Playwright",
+          "Docker",
+          "Docker Compose",
+          "Nginx",
+          "Linux",
+          "GitHub Actions",
+          "CI/CD"
+        ],
+        "repoUrl": null,
+        "status": "Architecture Planned",
+        "flagship": true,
+        "scope": [
+          "Project and task management, budgets, cost tracking and dashboards.",
+          "Procurement, purchase orders, goods receipts, materials, warehouses and inventory movements.",
+          "Vendor and contractor management, expenses, invoices, payments and CRM.",
+          "Role-based approvals, tenant isolation, secure sessions, CSRF protection and audit trails.",
+          "Synthetic data, single base currency and optional read-only AI assistance; no certified accounting or banking integration."
+        ],
+        "architecture": [
+          "Next.js App Router / React",
+          "Node.js / Express modular API",
+          "Prisma / PostgreSQL",
+          "Docker / Nginx / Linux"
+        ],
+        "verification": "Planned vertical slice: authentication → project → budget → purchase → receipt → invoice → payment. Target verification includes tenant-isolation, transaction consistency, concurrency and idempotency tests, plus Vitest, Supertest and Playwright."
+      },
+      {
+        "id": "sentinel-ai",
+        "category": "ai",
+        "badge": "Project 02 · Cybersecurity AI",
+        "title": "SentinelAI",
+        "subtitle": "Defensive LLM Fine-Tuning & Agentic Security Platform",
+        "summary": "A planned defensive AI assistant for SOC and application-security teams to triage vulnerability reports, review remediation evidence, identify missing context and route uncertain findings for human review.",
+        "metrics": [
+          "LoRA / QLoRA Fine-Tuning",
+          "Typed, Bounded Agent Harness",
+          "Base vs. Fine-Tuned Evaluation"
+        ],
+        "stack": [
+          "Python",
+          "PyTorch",
+          "Hugging Face Transformers",
+          "LoRA",
+          "QLoRA",
+          "PEFT",
+          "TRL",
+          "LLM Fine-Tuning",
+          "Dataset Curation",
+          "Model Evaluation",
+          "Agent Evaluation",
+          "Ollama",
+          "vLLM",
+          "FastAPI",
+          "SQLAlchemy",
+          "Alembic",
+          "PostgreSQL",
+          "MLflow",
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Human-in-the-Loop",
+          "Guardrails",
+          "RBAC",
+          "pytest",
+          "httpx",
+          "Playwright",
+          "Docker",
+          "Linux",
+          "Nginx",
+          "GitHub Actions",
+          "CI/CD",
+          "Prometheus",
+          "Grafana",
+          "Observability"
+        ],
+        "repoUrl": null,
+        "status": "Architecture Planned",
+        "flagship": true,
+        "scope": [
+          "Curate, validate, deduplicate and version defensive cybersecurity datasets and train/validation/test splits.",
+          "Fine-tune an open-weight LLM with LoRA/QLoRA and compare against a base-model baseline with reproducible evaluation.",
+          "Classify vulnerability reports, map broad CWE categories, identify missing evidence and assess remediation completeness.",
+          "Use a typed state-machine agent harness with bounded, read-only tools, source-linked rationale, uncertainty and analyst review.",
+          "Serve inference through configurable providers with evaluation tracking and operational monitoring. No autonomous approvals, exploitation or scanning."
+        ],
+        "architecture": [
+          "Curated data / versioned splits",
+          "PEFT training / evaluation / MLflow",
+          "Transformers / Ollama / vLLM inference",
+          "FastAPI / PostgreSQL / Next.js analyst console"
+        ],
+        "verification": "Planned verification: baseline vs. fine-tuned metrics, leakage checks, tool-contract and agent-state tests, human-review routing, API and browser regression, and Prometheus/Grafana monitoring. No model performance or production readiness claimed."
+      },
       {
         id: 'voiceflow-ai',
         category: 'ai',
@@ -480,7 +640,7 @@
         summary: 'Compared uniform and class-balanced sparse point supervision against a dense baseline; evaluated mIoU, road IoU, accuracy, and reproducibility across three seeds.',
         metrics: ['199 Image/Mask Pairs', '15 Runs • 300 Epochs', '3-Seed Reproducibility'],
         stack: ['PyTorch', 'Python', 'Semantic Segmentation'],
-        repoUrl: 'https://github.com/MuzzamilAKhan',
+        repoUrl: 'https://github.com/MuzzamilAKhan/point-supervised-remote-sensing-segmentation',
         status: 'ML Research'
       },
       {
@@ -504,7 +664,7 @@
         summary: 'Product traceability across 16 impact areas, SME assessments, market screening, independent reviews, RBAC, audit trails, and source-grounded AI draft assistance with human approval.',
         metrics: ['149 Tests / 690 Assertions', '16 Impact Areas', 'RBAC & Audit Trails'],
         stack: ['PHP', 'Laravel', 'Livewire', 'RBAC', 'MySQL/MariaDB'],
-        repoUrl: 'https://github.com/MuzzamilAKhan',
+        repoUrl: 'https://github.com/MuzzamilAKhan/rcc-iar-system',
         status: 'Verified Milestone'
       },
       {
@@ -658,6 +818,62 @@
         color: 'text-rose-500',
         items: ['Git', 'CI/CD', 'Docker', 'Linux', 'pytest', 'Observability', 'Fault Injection', 'API Security', 'RBAC', 'GitHub Actions']
       }
+,
+      {
+        "title": "ERP & Product Architecture",
+        "icon": "layers",
+        "color": "text-cyan-500",
+        "planned": true,
+        "items": [
+          "Express",
+          "Prisma",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "React Hook Form",
+          "Zod",
+          "Recharts",
+          "OpenAPI",
+          "Pino",
+          "Vitest",
+          "Supertest"
+        ]
+      },
+      {
+        "title": "LLM Fine-Tuning & MLOps",
+        "icon": "brain-circuit",
+        "color": "text-indigo-500",
+        "planned": true,
+        "items": [
+          "Hugging Face Transformers",
+          "LoRA",
+          "QLoRA",
+          "PEFT",
+          "TRL",
+          "LLM Fine-Tuning",
+          "Dataset Curation",
+          "Model Evaluation",
+          "Ollama",
+          "vLLM",
+          "MLflow",
+          "SQLAlchemy",
+          "Alembic",
+          "httpx"
+        ]
+      },
+      {
+        "title": "Platform Reliability & Quality",
+        "icon": "activity",
+        "color": "text-emerald-500",
+        "planned": true,
+        "items": [
+          "Docker Compose",
+          "Nginx",
+          "Prometheus",
+          "Grafana",
+          "Playwright"
+        ]
+      }
     ];
 
     // ---------- Application State ----------
@@ -725,10 +941,12 @@
       }
 
       const filtered = FEATURED_PROJECTS.filter(p => {
-        const matchCat = state.projectFilter === 'all' || p.category === state.projectFilter;
+        const matchCat = state.projectFilter === 'all' || (state.projectFilter === 'flagship' ? p.flagship === true : p.category === state.projectFilter);
         const matchSkill = !state.skillFilter || p.stack.some(s => s.toLowerCase().includes(state.skillFilter.toLowerCase()));
         return matchCat && matchSkill;
       });
+
+      document.getElementById('project-count').textContent = `${filtered.length} of ${FEATURED_PROJECTS.length} projects`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center text-sm text-slate-500">No featured projects match that filter. <button id="reset-proj-btn" type="button" class="font-semibold text-cyan-500 hover:underline ml-1">Reset filters</button></div>`;
@@ -738,11 +956,11 @@
       }
 
       grid.innerHTML = filtered.map(p => `
-        <article class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5 transition-all hover:-translate-y-1 hover:border-cyan-500/50 glow-ring">
+        <article class="project-card ${p.flagship ? 'flagship' : ''} group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slatecard p-5 transition-all hover:-translate-y-1 hover:border-cyan-500/50 glow-ring">
           <div>
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="rounded-full bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-700 dark:text-cyan-300">${p.badge}</span>
-              <span class="font-mono text-[11px] text-slate-400">${p.status}</span>
+              <span class="font-mono text-[11px] ${p.flagship ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}">${p.status}</span>
             </div>
             <h3 class="mt-3 text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">${p.title}</h3>
             <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${p.subtitle}</p>
@@ -751,16 +969,17 @@
 
           <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
             <div class="flex flex-wrap gap-1.5">
-              ${p.stack.slice(0, 4).map(t => `<span class="rounded-md bg-slate-100 dark:bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+              ${p.stack.slice(0, 5).map(t => `<span class="rounded-md bg-slate-100 dark:bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+              ${p.stack.length > 5 ? `<span class="rounded-md px-1 py-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">+${p.stack.length - 5} more</span>` : ''}
             </div>
             <div class="flex items-center justify-between">
               <button type="button" data-project-id="${p.id}" class="open-project-btn inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">
-                Architecture &amp; Metrics
+                ${p.flagship ? 'Scope &amp; Architecture' : 'Architecture &amp; Metrics'}
                 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
               </button>
-              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="View on GitHub">
+              ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" aria-label="${p.repoUrl.endsWith('/MuzzamilAKhan') ? 'View GitHub profile' : 'View on GitHub'}">
                 <i data-lucide="github" class="h-4 w-4"></i>
-              </a>
+              </a>` : `<span class="text-[11px] text-slate-500 dark:text-slate-400">Repo not linked</span>`}
             </div>
           </div>
         </article>
@@ -775,6 +994,7 @@
     function syncProjectFilterButtons() {
       document.querySelectorAll('.project-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === state.projectFilter;
+        btn.setAttribute('aria-pressed', String(active));
         btn.className = `project-filter-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${active ? 'bg-cyan-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'}`;
       });
     }
@@ -789,22 +1009,31 @@
         <p class="text-sm font-medium text-slate-500 dark:text-slate-400">${p.subtitle}</p>
         <p class="mt-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${p.summary}</p>
         <div class="mt-5">
-          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Verified Highlights</div>
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">${p.flagship ? 'Design Targets' : 'Verified Highlights'}</div>
           <div class="grid gap-2 sm:grid-cols-3">
             ${p.metrics.map(m => `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 p-3 text-xs font-semibold text-slate-800 dark:text-slate-200">${m}</div>`).join('')}
           </div>
         </div>
+        ${p.scope ? `<div class="mt-5">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Project Scope</div>
+          <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">${p.scope.map(item => `<li class="flex gap-2"><span class="text-cyan-500 shrink-0">•</span><span>${item}</span></li>`).join('')}</ul>
+        </div>` : ''}
+        ${p.architecture ? `<div class="mt-5">
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Planned Architecture</div>
+          <div class="grid gap-2 sm:grid-cols-2">${p.architecture.map((item, i) => `<div class="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-3 text-xs"><span class="font-mono text-cyan-600 dark:text-cyan-400 shrink-0">0${i+1}</span><span>${item}</span></div>`).join('')}</div>
+        </div>` : ''}
+        ${p.verification ? `<div class="mt-5 rounded-xl border border-indigo-500/20 bg-indigo-500/5 p-4"><div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mb-1">Validation Plan</div><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">${p.verification}</p></div>` : ''}
         <div class="mt-5">
-          <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Tech Stack</div>
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">${p.flagship ? 'Planned Tech Stack' : 'Tech Stack'}</div>
           <div class="flex flex-wrap gap-1.5">
             ${p.stack.map(t => `<span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
           </div>
         </div>
         <div class="mt-6 flex justify-end">
-          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-white hover:bg-cyan-600 transition-colors">
+          ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-4 py-2 text-xs font-semibold text-white hover:bg-cyan-600 transition-colors">
             <i data-lucide="github" class="h-4 w-4"></i>
-            View on GitHub
-          </a>
+            ${p.repoUrl.endsWith('/MuzzamilAKhan') ? 'View GitHub Profile' : 'View on GitHub'}
+          </a>` : `<span class="text-xs text-slate-500 dark:text-slate-400">Repository link not available yet · architecture plan</span>`}
         </div>
       `;
       const modal = document.getElementById('project-modal');
@@ -840,6 +1069,7 @@
             <i data-lucide="${g.icon}" class="h-5 w-5 ${g.color}"></i>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">${g.title}</h3>
           </div>
+          ${g.planned ? '<p class="mt-2 text-xs text-indigo-600 dark:text-indigo-300">Planned flagship project stack</p>' : ''}
           <div class="mt-4 flex flex-wrap gap-1.5">
             ${g.items.map(item => `
               <button type="button" data-skill="${item}" class="skill-badge rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/70 px-2.5 py-1 font-mono text-xs text-slate-700 dark:text-slate-300 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
@@ -976,8 +1206,9 @@
     // ---------- Interactive Neural Mesh Background ----------
     function initNeuralCanvas() {
       const canvas = document.getElementById('neural-canvas');
-      if (!canvas) return;
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       let width = 0, height = 0, nodes = [], animId = null;
 
       function resize() {
